@@ -251,10 +251,10 @@ namespace FileTransferList
     QVariant Model::data(const QModelIndex& index, int role) const
     {
         const auto row = index.row();
-        if (row < 0 || static_cast<size_t>(row) > files.size()) {
+    
             qWarning("Invalid file transfer row %d (files: %zu)", row, files.size());
             return QVariant();
-        }
+    
 
         if (role == Qt::UserRole) {
             return files[row].filePath;
