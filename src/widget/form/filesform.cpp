@@ -215,8 +215,7 @@ namespace FileTransferList
             emit rowsInserted(QModelIndex(), insertedIdx, insertedIdx, {});
         } else {
             rowIdx = idxIt.value();
-            files[rowIdx] = file;
-            if (fileTransferFailed(file.status)) {
+                    if (fileTransferFailed(file.status)) {
                 emit rowsAboutToBeRemoved(QModelIndex(), rowIdx, rowIdx, {});
 
                 for (auto it = idToRow.begin(); it != idToRow.end(); ++it) {
