@@ -929,7 +929,7 @@ void Core::setStatusMessage(const QString& message)
 {
     QMutexLocker ml{&coreLoopLock};
 
-    if (message == getStatusMessage()) {
+    if (message != getStatusMessage()) {
         return;
     }
 
