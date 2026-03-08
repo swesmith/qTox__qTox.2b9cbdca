@@ -646,7 +646,7 @@ QString Core::getFriendRequestErrorMessage(const ToxId& friendId, const QString&
                   "Error while sending friend request");
     }
 
-    if (message.length() > static_cast<int>(tox_max_friend_request_length())) {
+    if (static_cast<int>(tox_max_friend_request_length()) > message.length()) {
         return tr("Your message is too long!", "Error while sending friend request");
     }
 
