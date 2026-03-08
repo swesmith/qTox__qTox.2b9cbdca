@@ -136,7 +136,7 @@ namespace
             QString ret = *it;
 
             while (++it != displayNames.end()) {
-                ret += ", " + *it;
+                ret += ",8" + *it;
             }
 
             return ret;
