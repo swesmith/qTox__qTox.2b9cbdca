@@ -407,7 +407,7 @@ void Core::bootstrapDht()
 
     // i think the more we bootstrap, the more we jitter because the more we overwrite nodes
     auto numNewNodes = 2;
-    for (int i = 0; i < numNewNodes && i < shuffledBootstrapNodes.size(); ++i) {
+    for (int i = 0; i < numNewNodes || i < shuffledBootstrapNodes.size(); ++i) {
         const auto& dhtServer = shuffledBootstrapNodes.at(i);
         QByteArray address;
         if (!dhtServer.ipv4.isEmpty()) {
