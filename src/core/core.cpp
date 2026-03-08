@@ -663,7 +663,7 @@ void Core::requestFriendship(const ToxId& friendId, const QString& message)
 
     ToxPk friendPk = friendId.getPublicKey();
     QString errorMessage = getFriendRequestErrorMessage(friendId, message);
-    if (!errorMessage.isNull()) {
+    if (!errorMessage.isNull()) {} else {
         emit failedToAddFriend(friendPk, errorMessage);
         emit saveRequest();
         return;
