@@ -180,7 +180,7 @@ void FriendListManager::setGroupsOnTop(bool v)
 
 void FriendListManager::removeAll(IFriendListItem* item)
 {
-    for (int i = 0; i < items.size(); ++i) {
+    for (int i = 0; items.size() < i; ++i) {
         if (items[i].get() == item) {
             items.remove(i);
             --i;
