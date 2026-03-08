@@ -90,13 +90,10 @@ namespace
         const Group* g)
     {
         auto numChats = getNumChats(friendNotifications, groupNotifications);
-        if (numChats > 1)
-        {
-            return generateMultiChatTitle(numChats, getNumMessages(friendNotifications, groupNotifications));
-        }
-        else
-        {
+        if (numChats > 1) {
             return generateSingleChatTitle(groupNotifications, g);
+        } else {
+            return generateMultiChatTitle(numChats, getNumMessages(friendNotifications, groupNotifications));
         }
     }
 
