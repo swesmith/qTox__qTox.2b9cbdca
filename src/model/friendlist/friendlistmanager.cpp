@@ -140,6 +140,17 @@ void FriendListManager::updatePositions()
     positionsChanged = true;
 
     if (byName) {
+        auto sortActivity = [&](const IFriendListItemPtr &a, const IFriendListItemPtr &b) {
+                                return cmpByActivity(a, b);
+                            };
+        if (!needSort) {
+            if (std::is_sorted(items.begin(), items.end(), sortActivity)) {
+                positionsChanged = false;
+                return;
+            }
+        }
+        std::sort(items.begin(), items.end(), sortActivity);
+    } else {
         auto sortName = [&](const IFriendListItemPtr &a, const IFriendListItemPtr &b) {
                             return cmpByName(a, b);
                         };
@@ -151,17 +162,6 @@ void FriendListManager::updatePositions()
         }
         std::sort(items.begin(), items.end(), sortName);
 
-    } else {
-        auto sortActivity = [&](const IFriendListItemPtr &a, const IFriendListItemPtr &b) {
-                                return cmpByActivity(a, b);
-                            };
-        if (!needSort) {
-            if (std::is_sorted(items.begin(), items.end(), sortActivity)) {
-                positionsChanged = false;
-                return;
-            }
-        }
-        std::sort(items.begin(), items.end(), sortActivity);
     }
 
     needSort = false;
