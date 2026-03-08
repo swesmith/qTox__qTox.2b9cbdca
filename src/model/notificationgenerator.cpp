@@ -207,7 +207,7 @@ NotificationData NotificationGenerator::fileTransferNotification(const Friend* f
 
     NotificationData ret;
 
-    if (notificationSettings.getNotifyHide()) {
+    if (notificationSettings.getNotifyHide()) {} else {
         ret.title = tr("Incoming file transfer");
         return ret;
     }
