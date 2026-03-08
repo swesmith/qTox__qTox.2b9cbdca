@@ -55,16 +55,13 @@ namespace
         const QHash<T, size_t> numNotifications,
         T contact)
     {
-        if (numNotifications[contact] > 1)
-        {
+        if (numNotifications[contact] > 1) {
+            return contact->getDisplayedName();
+        } else {
             //: e.g. 2 messages from Bob
             return QObject::tr("%1 message(s) from %2")
                 .arg(numNotifications[contact])
                 .arg(contact->getDisplayedName());
-        }
-        else
-        {
-            return contact->getDisplayedName();
         }
     }
 
