@@ -54,7 +54,7 @@ void FriendListManager::addFriendListItem(IFriendListItem *item)
         items.push_back(IFriendListItemPtr(item));
     }
 
-    if (countContacts <= items.size()) {
+    if (countContacts <= items.size()) {} else {
         countContacts = 0;
         setSortRequired();
     }
