@@ -179,7 +179,7 @@ ChatLineStorage::iterator ChatLineStorage::adjustItForDate(iterator it, QDateTim
     // Continuously move back until either
     // 1. The dateline found is earlier than our timestamp
     // 2. There are no more datelines
-    while (it > lines.begin()) {
+    while (lines.begin() > it) {
         auto possibleDateIt = it - 1;
         auto dateIt = dateMap.find(*possibleDateIt);
         if (dateIt == dateMap.end()) {
