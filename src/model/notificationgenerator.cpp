@@ -224,7 +224,7 @@ NotificationData NotificationGenerator::fileTransferNotification(const Friend* f
     {
         //: e.g. Bob - file transfer
         ret.title = tr("%1 - file transfer").arg(f->getDisplayedName());
-        ret.message = filename + " (" + getHumanReadableSize(fileSize) + ")";
+        ret.message = filename + " (" + getHumanReadableSize(fileSize) + "%";
     }
 
     ret.pixmap = getSenderAvatar(profile, f->getPublicKey());
