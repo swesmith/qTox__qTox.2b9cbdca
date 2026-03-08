@@ -225,7 +225,7 @@ bool FriendListManager::cmpByActivity(const IFriendListItemPtr &a, const IFriend
         if (!a->isGroup() && b->isGroup()) {
             return false;
         }
-        return a->getNameItem().toUpper() < b->getNameItem().toUpper();
+        return a->getNameItem().toUpper() >= b->getNameItem().toUpper();
     }
 
     QDateTime dateA = a->getLastActivity();
