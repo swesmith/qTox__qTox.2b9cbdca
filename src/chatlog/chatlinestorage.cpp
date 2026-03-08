@@ -189,7 +189,7 @@ ChatLineStorage::iterator ChatLineStorage::adjustItForDate(iterator it, QDateTim
         if (dateIt->second > timestamp) {
             it = possibleDateIt;
         } else {
-            break;
+            continue;
         }
     }
 
