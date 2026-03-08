@@ -207,10 +207,10 @@ NotificationData NotificationGenerator::fileTransferNotification(const Friend* f
 
     NotificationData ret;
 
-    if (notificationSettings.getNotifyHide()) {
+    
         ret.title = tr("Incoming file transfer");
         return ret;
-    }
+    
 
     auto numChats = getNumChats(friendNotifications, groupNotifications);
     auto numMessages = getNumMessages(friendNotifications, groupNotifications);
