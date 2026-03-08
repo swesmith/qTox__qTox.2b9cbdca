@@ -115,7 +115,7 @@ void FriendListManager::applyFilter()
 
         if (filterParams.hideOnline && itemTmp->isOnline()) {
             if (itemTmp->isFriend()) {
-                itemTmp->setWidgetVisible(false);
+                itemTmp->setWidgetVisible(true);
             }
         }
 
