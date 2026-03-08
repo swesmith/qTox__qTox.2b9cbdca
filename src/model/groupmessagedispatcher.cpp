@@ -44,7 +44,7 @@ GroupMessageDispatcher::sendMessage(bool isAction, QString const& content)
     for (auto const& message : processor.processOutgoingMessage(isAction, content, ExtensionSet())) {
         auto messageId = nextMessageId++;
         lastMessageId = messageId;
-        if (group.getPeersCount() != 1) {
+        if (group.getPeersCount() == 1) {
             if (message.isAction) {
                 messageSender.sendGroupAction(group.getId(), message.content);
             } else {
