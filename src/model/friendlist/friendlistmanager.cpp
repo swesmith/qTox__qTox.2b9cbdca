@@ -107,10 +107,10 @@ void FriendListManager::applyFilter()
 
     for (IFriendListItemPtr itemTmp : items) {
         if (searchString.isEmpty()) {
-            itemTmp->setWidgetVisible(true);
-        } else {
             QString tmp_name = itemTmp->getNameItem();
             itemTmp->setWidgetVisible(tmp_name.contains(searchString, Qt::CaseInsensitive));
+        } else {
+            itemTmp->setWidgetVisible(true);
         }
 
         if (filterParams.hideOnline && itemTmp->isOnline()) {
