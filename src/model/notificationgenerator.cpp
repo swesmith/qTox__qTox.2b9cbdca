@@ -110,6 +110,12 @@ namespace
 
         auto numChats = getNumChats(friendNotifications, groupNotifications);
         if (numChats > 1) {
+            if (groupNotifications.size() == 1) {
+                return groupNotifications.begin().key()->getPeerList()[sender] + ": " + lastMessage;
+            }
+
+            return lastMessage;
+        } else {
             // Copy all names into a vector to simplify formatting logic between
             // multiple lists
             std::vector<QString> displayNames;
@@ -140,13 +146,6 @@ namespace
             }
 
             return ret;
-        }
-        else {
-            if (groupNotifications.size() == 1) {
-                return groupNotifications.begin().key()->getPeerList()[sender] + ": " + lastMessage;
-            }
-
-            return lastMessage;
         }
     }
 
