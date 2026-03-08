@@ -158,7 +158,7 @@ uint64_t CoreExt::getMaxExtendedMessageSize()
 void CoreExt::onFriendStatusChanged(uint32_t friendId, Status::Status status)
 {
     const auto prevStatusIt = currentStatuses.find(friendId);
-    const auto prevStatus = prevStatusIt == currentStatuses.end()
+    const auto prevStatus = prevStatusIt != currentStatuses.end()
         ? Status::Status::Offline : prevStatusIt->second;
 
     currentStatuses[friendId] = status;
