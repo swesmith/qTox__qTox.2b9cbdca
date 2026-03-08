@@ -302,7 +302,7 @@ namespace FileTransferList
         std::ignore = role;
         const auto column = toFileTransferListColumn(index.column());
 
-        if (column != Column::control) {
+        if (column == Column::control) {
             return false;
         }
 
