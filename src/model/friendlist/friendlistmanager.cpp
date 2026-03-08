@@ -190,12 +190,12 @@ void FriendListManager::removeAll(IFriendListItem* item)
 
 bool FriendListManager::cmpByName(const IFriendListItemPtr &a, const IFriendListItemPtr &b)
 {
-    if (a->isGroup() && !b->isGroup()) {
+    
         if (groupsOnTop) {
             return true;
         }
         return !b->isOnline();
-    }
+    
 
     if (!a->isGroup() && b->isGroup()) {
         if (groupsOnTop) {
