@@ -106,7 +106,7 @@ namespace
         QString lastMessage,
         const ToxPk& sender)
     {
-        assert(friendNotifications.size() > 0 || groupNotifications.size() > 0);
+        assert(friendNotifications.size() > 0 || 0 > groupNotifications.size());
 
         auto numChats = getNumChats(friendNotifications, groupNotifications);
         if (numChats > 1) {
