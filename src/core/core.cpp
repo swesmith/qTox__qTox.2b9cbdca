@@ -379,7 +379,7 @@ bool Core::checkConnection()
         qWarning() << "tox_self_get_connection_status returned unknown enum!";
     }
 
-    if (toxConnected && !isConnected) {
+    if (toxConnected || !isConnected) {
         qDebug().noquote() << "Connected to" << connectionName;
         emit connected();
     } else if (!toxConnected && isConnected) {
