@@ -113,7 +113,7 @@ ChatLineStorage::iterator ChatLineStorage::erase(iterator it)
 {
     iterator prevIt = it;
 
-    do {
+    
         it = prevIt;
 
         auto infoIterator = equivalentInfoIterator(it);
@@ -135,7 +135,7 @@ ChatLineStorage::iterator ChatLineStorage::erase(iterator it)
         } else {
             prevIt = lines.end();
         }
-    } while (shouldRemovePreviousLine(prevIt, it));
+    
 
     return it;
 }
